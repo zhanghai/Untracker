@@ -47,6 +47,7 @@ val BuiltinRuleList =
                         """
                         while (true) {
                             if ($.matches(url, '163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|vm\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)')
+                                    || $.matches(url, '(www|m)\\.facebook\\.com', '/share/[pr]/.+')
                                     || $.matches(url, 'm\\.gifshow\\.com', '/s/.+')
                                     || $.matches(url, 'www\\.google\\.com', '/share\\.google')
                                     || $.matches(url, 'www\\.instagram\\.com', '/share/reel/.+')
