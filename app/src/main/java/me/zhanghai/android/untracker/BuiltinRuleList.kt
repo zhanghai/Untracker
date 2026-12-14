@@ -50,6 +50,7 @@ val BuiltinRuleList =
                                     || $.matches(url, 'm\\.gifshow\\.com', '/s/.+')
                                     || $.matches(url, 'www\\.google\\.com', '/share\\.google')
                                     || $.matches(url, 'www\\.instagram\\.com', '/share/reel/.+')
+                                    || $.matches(url, 'lnkd\\.in', '/p/.+')
                                     || $.matches(url, 'api\\.pinterest\\.com', '/url_shortener/.+')
                                     || $.matches(url, 'www\\.reddit\\.com', '/r/[^/]+/s/.+')
                                     || $.matches(url, 'search.app', '/.+')) {
