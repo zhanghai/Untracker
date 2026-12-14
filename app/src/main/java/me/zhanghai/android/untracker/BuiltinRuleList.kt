@@ -90,6 +90,24 @@ val BuiltinRuleList =
                         """return $.removeQueryParameters(url, '(fb|g|tt|wicked|y)cl(id|source|src)|[gw]braid');""",
                 ),
                 Rule(
+                    id = "0da292d9-2e6a-48d5-8d35-15f9fb79fc97",
+                    name = "AliExpress",
+                    description = "Remove tracking for AliExpress",
+                    script =
+                        """
+                        if ($.matches(url, '.+\\.aliexpress\\.(com|cn|us|it|in)')) {
+                            url = $.setEncodedQuery(url, null);
+                            const path = $.getEncodedPath(url);
+                            const newPath = path.replace(/\?.*$/i, '');
+                            if (path !== newPath) {
+                                url = $.setEncodedPath(url, newPath);
+                            }
+                            return url;
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
                     id = "3805dd66-b341-4da3-b5ba-f3acc69ed189",
                     name = "Amazon",
                     description = "Remove tracking for Amazon",
