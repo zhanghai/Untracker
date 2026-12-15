@@ -242,6 +242,24 @@ val BuiltinRuleList =
                             .trimIndent(),
                 ),
                 Rule(
+                    id = "11efcead-9d2a-4f68-9443-bcf3d5ba0ccd",
+                    name = "LinkedIn",
+                    description = "Remove tracking for LinkedIn",
+                    script =
+                        """
+                        if ($.matches(url, 'www\\.linkedin\\.com', '/posts/.+')) {
+                            url = $.setEncodedQuery(url, null);
+                            const path = $.getEncodedPath(url);
+                            const newPath = path.replace(/\?.*$/i, '');
+                            if (path !== newPath) {
+                                url = $.setEncodedPath(url, newPath);
+                            }
+                            return url;
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
                     id = "c722500a-17c8-462a-8a74-0c15fefe1b3e",
                     name = "NetEase Cloud Music",
                     description = "Remove tracking for NetEase Cloud Music",
