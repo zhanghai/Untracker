@@ -194,6 +194,29 @@ val BuiltinRuleList =
                             .trimIndent(),
                 ),
                 Rule(
+                    id = "faceb00c-7c15-4300-a4b9-261f44955066",
+                    name = "Facebook",
+                    description = "Remove tracking for Facebook",
+                    script =
+                        """
+                        if ($.matches(url, '(www|m)\\.facebook\\.com', '/story\\.php')) {
+                            const query = $.getEncodedQuery(url);
+                            newQuery = query.replace(/&share_url=[^&]+/i, '');
+                            newQuery = newQuery.replace(/&rdid=[^&]+/i, '');
+                            if (query !== newQuery) {
+                                url = $.setEncodedQuery(url, newQuery);
+                            }
+                            return url;
+                        }
+
+                        if ($.matches(url, '(www|m)\\.facebook\\.com', '/reel/.+')) {
+                            url = $.setEncodedQuery(url, null);
+                            return url;
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
                     id = "926090a8-a98a-4168-b6a1-b6b801c76955",
                     name = "Google Search",
                     description = "Remove tracking for Google Search",
