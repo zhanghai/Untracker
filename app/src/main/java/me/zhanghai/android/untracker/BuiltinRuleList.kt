@@ -47,9 +47,11 @@ val BuiltinRuleList =
                         """
                         while (true) {
                             if ($.matches(url, '163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|vm\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)')
+                                    || $.matches(url, '(www|m)\\.facebook\\.com', '/share/[pr]/.+')
                                     || $.matches(url, 'm\\.gifshow\\.com', '/s/.+')
                                     || $.matches(url, 'www\\.google\\.com', '/share\\.google')
                                     || $.matches(url, 'www\\.instagram\\.com', '/share/reel/.+')
+                                    || $.matches(url, 'lnkd\\.in', '/p/.+')
                                     || $.matches(url, 'api\\.pinterest\\.com', '/url_shortener/.+')
                                     || $.matches(url, 'www\\.reddit\\.com', '/r/[^/]+/s/.+')
                                     || $.matches(url, 'search.app', '/.+')) {
@@ -87,6 +89,19 @@ val BuiltinRuleList =
                     description = "Remove tracking for common ads",
                     script =
                         """return $.removeQueryParameters(url, '(fb|g|tt|wicked|y)cl(id|source|src)|[gw]braid');""",
+                ),
+                Rule(
+                    id = "0da292d9-2e6a-48d5-8d35-15f9fb79fc97",
+                    name = "AliExpress",
+                    description = "Remove tracking for AliExpress",
+                    script =
+                        """
+                        if ($.matches(url, '.+\\.aliexpress\\.(com|cn|us|it|in)', '/item/.+')) {
+                            url = $.setEncodedQuery(url, null);
+                            return url;
+                        }
+                        """
+                            .trimIndent(),
                 ),
                 Rule(
                     id = "3805dd66-b341-4da3-b5ba-f3acc69ed189",
@@ -174,6 +189,29 @@ val BuiltinRuleList =
                             .trimIndent(),
                 ),
                 Rule(
+                    id = "faceb00c-7c15-4300-a4b9-261f44955066",
+                    name = "Facebook",
+                    description = "Remove tracking for Facebook",
+                    script =
+                        """
+                        if ($.matches(url, '(www|m)\\.facebook\\.com', '/story\\.php')) {
+                            const query = $.getEncodedQuery(url);
+                            newQuery = query.replace(/&share_url=[^&]+/i, '');
+                            newQuery = newQuery.replace(/&rdid=[^&]+/i, '');
+                            if (query !== newQuery) {
+                                url = $.setEncodedQuery(url, newQuery);
+                            }
+                            return url;
+                        }
+
+                        if ($.matches(url, '(www|m)\\.facebook\\.com', '/reel/.+')) {
+                            url = $.setEncodedQuery(url, null);
+                            return url;
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
                     id = "926090a8-a98a-4168-b6a1-b6b801c76955",
                     name = "Google Search",
                     description = "Remove tracking for Google Search",
@@ -217,6 +255,19 @@ val BuiltinRuleList =
                         """
                         if ($.matches(url, '(.+\\.)?m\\.chenzhongtech\\.com|m\\.gifshow\\.com|.+\\.kuaishou\\.com')) {
                             return $.setEncodedQuery(url, null);
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
+                    id = "11efcead-9d2a-4f68-9443-bcf3d5ba0ccd",
+                    name = "LinkedIn",
+                    description = "Remove tracking for LinkedIn",
+                    script =
+                        """
+                        if ($.matches(url, 'www\\.linkedin\\.com', '/posts/.+')) {
+                            url = $.setEncodedQuery(url, null);
+                            return url;
                         }
                         """
                             .trimIndent(),
