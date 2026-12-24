@@ -194,13 +194,7 @@ val BuiltinRuleList =
                     script =
                         """
                         if ($.matches(url, '(m|www)\\.facebook\\.com', '/story\\.php')) {
-                            const query = $.getEncodedQuery(url);
-                            newQuery = query.replace(/&share_url=[^&]+/i, '');
-                            newQuery = newQuery.replace(/&rdid=[^&]+/i, '');
-                            if (query !== newQuery) {
-                                url = $.setEncodedQuery(url, newQuery);
-                            }
-                            return url;
+                            return $.removeQueryParameters(url, 'rdid|share_url');
                         } else if ($.matches(url, '(m|www)\\.facebook\\.com', '/reel/.+')) {
                             return $.setEncodedQuery(url, null);
                         }
