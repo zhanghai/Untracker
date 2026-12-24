@@ -47,9 +47,11 @@ val BuiltinRuleList =
                         """
                         while (true) {
                             if ($.matches(url, '163cn\\.tv|a\\.co|amzn\\.(asia|eu|to)|b23\\.tv|bili2233\\.cn|v\\.douyin\\.com|dwz\\.cn|u\\.jd\\.com|v\\.kuaishou\\.com|pin\\.it|share\\.google|t\\.cn|vm\\.tiktok\\.com|url\\.cn|xhslink\\.(cn|com)')
+                                    || $.matches(url, '(m|www)\\.facebook\\.com', '/share/[pr]/.+')
                                     || $.matches(url, 'm\\.gifshow\\.com', '/s/.+')
                                     || $.matches(url, 'www\\.google\\.com', '/share\\.google')
                                     || $.matches(url, 'www\\.instagram\\.com', '/share/reel/.+')
+                                    || $.matches(url, 'lnkd\\.in', '/p/.+')
                                     || $.matches(url, 'api\\.pinterest\\.com', '/url_shortener/.+')
                                     || $.matches(url, 'www\\.reddit\\.com', '/r/[^/]+/s/.+')
                                     || $.matches(url, 'search.app', '/.+')) {
@@ -87,6 +89,18 @@ val BuiltinRuleList =
                     description = "Remove tracking for common ads",
                     script =
                         """return $.removeQueryParameters(url, '(fb|g|tt|wicked|y)cl(id|source|src)|[gw]braid');""",
+                ),
+                Rule(
+                    id = "d576b7f7-4e2a-4b0a-b87d-a86586196734",
+                    name = "AliExpress",
+                    description = "Remove tracking for AliExpress",
+                    script =
+                        """
+                        if ($.matches(url, '.+\\.aliexpress\\.(com|ru)', '/item/.+')) {
+                            return $.setEncodedQuery(url, null);
+                        }
+                        """
+                            .trimIndent(),
                 ),
                 Rule(
                     id = "3805dd66-b341-4da3-b5ba-f3acc69ed189",
@@ -174,6 +188,20 @@ val BuiltinRuleList =
                             .trimIndent(),
                 ),
                 Rule(
+                    id = "c5c3a7cf-b0f3-4441-9ead-050794e11e41",
+                    name = "Facebook",
+                    description = "Remove tracking for Facebook",
+                    script =
+                        """
+                        if ($.matches(url, '(m|www)\\.facebook\\.com', '/story\\.php')) {
+                            return $.removeQueryParameters(url, 'rdid|share_url');
+                        } else if ($.matches(url, '(m|www)\\.facebook\\.com', '/reel/.+')) {
+                            return $.setEncodedQuery(url, null);
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
                     id = "926090a8-a98a-4168-b6a1-b6b801c76955",
                     name = "Google Search",
                     description = "Remove tracking for Google Search",
@@ -216,6 +244,18 @@ val BuiltinRuleList =
                     script =
                         """
                         if ($.matches(url, '(.+\\.)?m\\.chenzhongtech\\.com|m\\.gifshow\\.com|.+\\.kuaishou\\.com')) {
+                            return $.setEncodedQuery(url, null);
+                        }
+                        """
+                            .trimIndent(),
+                ),
+                Rule(
+                    id = "ff9ec82f-de40-42fe-b43e-c4c586ad7267",
+                    name = "LinkedIn",
+                    description = "Remove tracking for LinkedIn",
+                    script =
+                        """
+                        if ($.matches(url, 'www\\.linkedin\\.com', '/posts/.+')) {
                             return $.setEncodedQuery(url, null);
                         }
                         """
