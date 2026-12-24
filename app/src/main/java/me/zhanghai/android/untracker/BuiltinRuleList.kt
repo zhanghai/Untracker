@@ -96,7 +96,7 @@ val BuiltinRuleList =
                     description = "Remove tracking for AliExpress",
                     script =
                         """
-                        if ($.matches(url, '.+\\.aliexpress\\.com', '/item/.+')) {
+                        if ($.matches(url, '.+\\.aliexpress\\.(com|ru)', '/item/.+')) {
                             return $.setEncodedQuery(url, null);
                         }
                         """
